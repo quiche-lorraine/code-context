@@ -12,7 +12,7 @@ use Symfony\Component\Console\Application as SymfonyApplication;
 final class Application extends SymfonyApplication
 {
     public const NAME = 'code-context';
-    public const VERSION = '1.2.0'; // x-release-please-version
+    public const VERSION = '1.2.1'; // x-release-please-version
 
     public function __construct()
     {
