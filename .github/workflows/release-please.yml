@@ -1,0 +1,26 @@
+name: Release Please
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write # release-please labels its release PRs
+
+concurrency:
+  group: release-please
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    name: Release Please
+    runs-on: ubuntu-latest
+    steps:
+      # Uses the default GITHUB_TOKEN, so no workflow runs on the release PR it
+      # opens: CI checks stay pending there. The release PR only touches
+      # CHANGELOG.md, the manifest and Application::VERSION, so an admin merges
+      # it by bypassing the required checks. Packagist picks up the new tag
+      # through its GitHub webhook.
+      - uses: googleapis/release-please-action@v5

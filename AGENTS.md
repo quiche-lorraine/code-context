@@ -18,6 +18,14 @@ over the generated index.
 - This rule applies to artifacts committed to the repository. Conversations with
   maintainers may happen in another language.
 
+## Releases
+
+- PR titles must be [Conventional Commits](https://www.conventionalcommits.org/)
+  (`feat(mcp): …`, `fix: …`, `docs: …`): PRs are squash-merged and release-please
+  derives the version and changelog from them. See `CONTRIBUTING.md`.
+- Never edit `CHANGELOG.md`, `.release-please-manifest.json` or `Application::VERSION`
+  by hand.
+
 ## Code style & quality
 
 - Every PHP file declares `strict_types=1`.

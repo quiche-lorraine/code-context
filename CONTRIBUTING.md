@@ -53,6 +53,36 @@ in `composer.json`), so `composer install` works on every supported version.
   users: mention them explicitly in the pull request.
 - One topic per pull request.
 
+## Pull request titles and releases
+
+Pull requests are squash-merged, so the **PR title becomes the commit message**
+on `main`. Releases are automated with
+[release-please](https://github.com/googleapis/release-please): it reads those
+commits, opens a release PR with the next version and the changelog, and tags
+the release when that PR is merged (Packagist picks up the tag).
+
+PR titles must therefore follow [Conventional Commits](https://www.conventionalcommits.org/)
+(a CI check enforces it):
+
+| Title | Effect |
+|---|---|
+| `feat(mcp): add explain_class tool` | minor release (1.2.0 → 1.3.0), listed under *Features* |
+| `fix: keep .mcp.json formatting on merge` | patch release (1.2.0 → 1.2.1), listed under *Bug Fixes* |
+| `perf: …`, `deps: …`, `revert: …` | patch release |
+| `docs: …`, `refactor: …`, `test: …`, `ci: …`, `build: …`, `chore: …` | no release, hidden from the changelog |
+
+A breaking change (incompatible `context.json` schema, renamed MCP tool or
+parameter, removed CLI option or config key) takes a `!` after the type, e.g.
+`feat(mcp)!: rename get_class to describe_class`, and a `BREAKING CHANGE:`
+paragraph in the PR description explaining how to migrate. It produces a major
+release.
+
+Write the title for users: it is what they will read in the changelog.
+Common scopes: `mcp`, `cli`, `init`, `extractor`, `renderer`, `config`.
+
+Do not edit `CHANGELOG.md`, `.release-please-manifest.json` or the version in
+`src/Application.php` by hand: release-please maintains them.
+
 ## Language
 
 Code, comments, commit messages, issues and pull requests are in English.
