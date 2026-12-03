@@ -13,10 +13,6 @@ cd code-context
 composer install
 ```
 
-The committed `composer.lock` is resolved for PHP 8.4. On PHP 8.2 or 8.3,
-run `composer update` instead of `composer install`, and do not commit the
-resulting lock file.
-
 Try the CLI against the bundled fixture project:
 
 ```bash
@@ -40,8 +36,13 @@ supported dependency versions (Symfony 6.4 to 8). If you touch code that depends
 on a Symfony component, you can reproduce the lowest-deps job locally with:
 
 ```bash
+composer config --unset platform.php
 composer update --prefer-lowest --prefer-stable && composer test
+git checkout composer.json composer.lock
 ```
+
+The committed `composer.lock` is resolved for PHP 8.2 (`config.platform.php`
+in `composer.json`), so `composer install` works on every supported version.
 
 ## Conventions
 

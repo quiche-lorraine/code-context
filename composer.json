@@ -45,7 +45,10 @@
         "bin/code-context"
     ],
     "config": {
-        "sort-packages": true
+        "sort-packages": true,
+        "platform": {
+            "php": "8.2.0"
+        }
     },
     "scripts": {
         "test": "phpunit -c phpunit.xml.dist",
