@@ -2,7 +2,11 @@
 
 Standalone CLI (built on `symfony/console`) that analyses a PHP codebase and produces a context folder for AI agents, consisting of a structured `context.json` and several agent-oriented `.md` files.
 
-> Status: **Phase 2 in progress**. The foundation is operational: `init`, `generate`, `serve` commands, strict config validation, extractor architecture, Symfony detection, thematic `.md` files.
+[![CI](https://github.com/quiche-lorraine/code-context/actions/workflows/ci.yml/badge.svg)](https://github.com/quiche-lorraine/code-context/actions/workflows/ci.yml)
+[![Packagist](https://img.shields.io/packagist/v/quiche-lorraine/code-context)](https://packagist.org/packages/quiche-lorraine/code-context)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+Requires PHP 8.2+. Works with Symfony 6.4 to 8 projects as well as plain PHP codebases.
 
 ## Installation
 
@@ -115,4 +119,13 @@ resources/agents/
 
 - `composer test` (PHPUnit)
 - `composer lint` (PHPStan)
-- `composer fix` (php-cs-fixer)
+- `composer cs` (php-cs-fixer, dry-run)
+- `composer fix` (php-cs-fixer, apply)
+
+## Contributing
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). To report a security issue, follow [SECURITY.md](SECURITY.md).
+
+## License
+
+`code-context` is released under the [MIT License](LICENSE).

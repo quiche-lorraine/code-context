@@ -31,6 +31,12 @@ jobs:
           coverage: none
           tools: none
 
+      # composer.json pins platform.php to 8.2 so the committed lock file
+      # installs on every supported PHP. The test matrix must resolve against
+      # its own PHP instead, or the 8.4/highest job would never see Symfony 8.
+      - name: Resolve dependencies for the runtime PHP version
+        run: composer config --unset platform.php
+
       - name: Install dependencies
         uses: ramsey/composer-install@v3
         with:
