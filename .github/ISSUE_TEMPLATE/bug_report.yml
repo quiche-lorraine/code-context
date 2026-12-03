@@ -1,0 +1,44 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: code-context version
+      description: From `composer show quiche-lorraine/code-context`
+    validations:
+      required: true
+  - type: input
+    id: php
+    attributes:
+      label: PHP version
+      description: From `php -v`
+    validations:
+      required: true
+  - type: input
+    id: framework
+    attributes:
+      label: Framework of the analysed project
+      description: e.g. Symfony 7.2, plain PHP
+  - type: dropdown
+    id: command
+    attributes:
+      label: Command
+      options: [generate, serve (MCP), init, other]
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The command you ran and, if possible, a minimal PHP snippet or project that triggers the problem. Please do not paste proprietary code.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected vs actual behavior
+      description: Include the error output or the relevant part of `context.json` / the MCP response.
+    validations:
+      required: true

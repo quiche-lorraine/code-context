@@ -1,0 +1,21 @@
+version: 2
+updates:
+  - package-ecosystem: composer
+    directory: /
+    schedule:
+      interval: monthly
+    # code-context is a library: composer.json keeps wide ranges and only the
+    # lock file (used by CI's "highest" job and local dev) needs bumping.
+    versioning-strategy: lockfile-only
+    groups:
+      dev-tools:
+        dependency-type: development
+      runtime:
+        dependency-type: production
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']
